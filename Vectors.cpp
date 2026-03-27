@@ -25,7 +25,7 @@ Vectors::Vectors(Grid& g,Property& f)
     P_next=P;
 }
 
-// Initialize the u-velocity field
+
 void Vectors::initilization_u(){
     for(int i=0;i<=Nx;i++){
         for(int j=0;j<Ny;j++){

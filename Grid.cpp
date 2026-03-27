@@ -173,8 +173,6 @@ void Grid::compute_dyy()
          cout<< "Middle block Nx= "<<Nx[1]<< '\t'<<" Middle block Ny= "<<Ny[1]<<endl<<endl;
 
     
-          //  for (int j = 0; j < N1y; ++j)
-        //cout<<j<<'\t'<<   dyy[N0y + j]<<'\t'<<ssumy<<endl;
          
 }
 
