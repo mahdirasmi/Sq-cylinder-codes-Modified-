@@ -10,14 +10,9 @@ using namespace std;
 
 Grid::Grid(int Nx1, int Nx2, int Nx3,
            int Ny1, int Ny2, int Ny3,
-           double Ld, double Hd,double FC)
-    : Nx{Nx1, Nx2, Nx3},
-      Ny{Ny1, Ny2, Ny3},
-      L(Ld), H(Hd),
-      dxx(Nx1 + Nx2 + Nx3),
-      dyy(Ny1 + Ny2 + Ny3),
-      x_c(Nx1 + Nx2 + Nx3 + 1, 0.0),
-      y_c(Ny1 + Ny2 + Ny3 + 1, 0.0),
+           double Ld, double Hd,double FC): Nx{Nx1, Nx2, Nx3},Ny{Ny1, Ny2, Ny3}, L(Ld), H(Hd),
+      dxx(Nx1 + Nx2 + Nx3),dyy(Ny1 + Ny2 + Ny3),
+      x_c(Nx1 + Nx2 + Nx3 + 1, 0.0),y_c(Ny1 + Ny2 + Ny3 + 1, 0.0),
       dl{0.326923 * L, 0.0384615 * L, 0.63461538 * L}, // length of each block
       dH{0.475 * H, 0.05 * H, 0.475 * H}, First_cell_size(FC)
 {

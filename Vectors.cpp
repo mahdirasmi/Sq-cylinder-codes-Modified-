@@ -31,7 +31,7 @@ void Vectors::initilization_u(){
         for(int j=0;j<Ny;j++){
  
               u[j][i]=fluid.getinlet_average();  
-                 // u[j][i]=0;    
+              //   u[j][i]=0;    
         }
     }
 }

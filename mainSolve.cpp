@@ -14,16 +14,16 @@ int main()
  std::cin>>FCC;
 
     Grid grid(
-        30, 10,48,      
-        30, 10, 30,       
+        50, 10,80,      
+        50, 10, 50,       
         26.0, 20.0,FCC);    
 
       
 
 grid.mesh_generation();
 
-
-  Property property(1, 70.0, grid);
+double Re=140;
+  Property property(1, Re, grid);
     Vectors vectors(grid,property);
     Cylinder cylinder(9, 10.0, grid, vectors);
 
@@ -41,10 +41,17 @@ grid.mesh_generation();
    
   
   
-   Solver solver(grid, property, vectors, cylinder);
+   Solver solver(grid, property, vectors, cylinder,Re);
 
-   
-    solver.solve(150.0);
+int solver_choice = 0;
+std::cout << "Select pressure solver:" << std::endl;
+std::cout << "  0 = Gauss-Seidel" << std::endl;
+std::cout << "  1 = Conjugate Gradient" << std::endl;
+std::cout << "Enter choice: ";
+std::cin >> solver_choice;
+solver.pressure_solver = solver_choice;
+
+solver.solve(200.0);
      
     std::cout<<" =========================A======================================"<<std:: endl;
 

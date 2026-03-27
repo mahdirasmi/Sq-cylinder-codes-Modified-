@@ -17,16 +17,16 @@ private:
 
 public:
     double flowtime  = 0.0, initialdt;
-    int    MaxIter   = 300;
-    double Max_error = 1e-6;
+    int    MaxIter   =500;
+    double Max_error = 1e-7;
     double dtsum     = 0;
     double total_error = 0.0;
     double report_error = 0;
-    double omega     = 0.8;
+    double omega     = 0.7;
     double Cdf = 0.0, Cdp = 0.0, Cd = 0.0;
     double Cl  = 0.0;
     double CFD_conv = 0.15;
-    double CFL_diff = 0.2;
+    double CFL_diff = 0.15;
     double Time_period = 0.0;
     double Tavg_stored = 0.0;
     int step_count = 0;   // time elapsed since averaging started (t>=30)
@@ -34,7 +34,11 @@ public:
     std::vector<double> CL_history;
     std::vector<double> Time_history;
 
-    Solver(Grid& grid, Property& fuidprop, Vectors& vec_vec, Cylinder& cyl);
+    int pressure_solver = 0;   // 0 = Gauss-Seidel,  1 = Conjugate Gradient
+
+    double ReynoldsNumber;
+
+    Solver(Grid& grid, Property& fuidprop, Vectors& vec_vec, Cylinder& cyl, double re);
 
     double getinitialdt() const;
 
@@ -42,6 +46,7 @@ public:
     void   Interrior_Velocity(double timestep);
     void   pressure_boundary();
     void   Guessiedel(double dtt);
+    void   ConjugateGradient(double dtt);
     void   correction_velocity(double dtt);
     void   solve(double ultimate_time);
 

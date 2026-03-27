@@ -19,7 +19,6 @@ public:
     double getXs() const { return xsc; }
     double getYs() const { return ysc; }
 
-   // Determine which faces of the cylinder are intersected by a point (x, y)
     void get_faces(double xx, double yy, bool& lf, bool& rf, bool& bf, bool& tf,int j, int i) const;
 };
 
