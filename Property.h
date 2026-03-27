@@ -3,7 +3,7 @@
 
 #include "Grid.h"
 #include <vector>
-
+//property
 class Property {
 private:
     double rho, viscosity, Re;

@@ -6,6 +6,8 @@
 
 #include <vector>
 
+//Grid
+
 class Cylinder {
 private:
     Grid& grid; Vectors &field_vectors;

@@ -6,6 +6,8 @@
 #include <iomanip>
 #include <numeric>
 
+//Property
+
 using namespace std;
 
 Property::Property(double density,double Re_flow,Grid& g) // Density, Reynolds number, Grid reference
